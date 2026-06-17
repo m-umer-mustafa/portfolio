@@ -52,12 +52,9 @@ const Contact = () => {
               </div>
               <div>
                 <h3 className="font-semibold portfolio-heading mb-2">Email</h3>
-                <a 
-                  href="mailto:muhammadomermustafa@gmail.com"
-                  className="portfolio-text hover:text-portfolio-accent transition-colors duration-300"
-                >
+                <p className="portfolio-text">
                   muhammadomermustafa@gmail.com
-                </a>
+                </p>
               </div>
             </div>
 
@@ -67,12 +64,9 @@ const Contact = () => {
               </div>
               <div>
                 <h3 className="font-semibold portfolio-heading mb-2">Phone</h3>
-                <a 
-                  href="tel:+923022388940"
-                  className="portfolio-text hover:text-portfolio-accent transition-colors duration-300"
-                >
+                <p className="portfolio-text">
                   +92 302 238 89 40
-                </a>
+                </p>
               </div>
             </div>
 
@@ -93,23 +87,28 @@ const Contact = () => {
           <div className="pt-16">
             <div className="flex justify-center space-x-4 sm:space-x-8">
               {[
-                { 
-                  icon: Github, 
+                {
+                  icon: Mail,
+                  href: "mailto:muhammadomermustafa@gmail.com",
+                  label: "Email"
+                },
+                {
+                  icon: Github,
                   href: "https://github.com/m-umer-mustafa",
                   label: "GitHub"
                 },
-                { 
-                  icon: Linkedin, 
-                  href: "https://www.linkedin.com/in/muhammad-omer-mustafa-935150265",
+                {
+                  icon: Linkedin,
+                  href: "https://www.linkedin.com/in/muhammad-omer-mustafa-935150265/",
                   label: "LinkedIn"
                 },
-                { 
-                  icon: Instagram, 
-                  href: "https://www.instagram.com/m_umer_mustafa/",
+                {
+                  icon: Instagram,
+                  href: "https://www.instagram.com/m_omer_mustafa/",
                   label: "Instagram"
                 },
-                { 
-                  icon: MessageCircle, 
+                {
+                  icon: MessageCircle,
                   href: "https://wa.me/923022388940",
                   label: "WhatsApp"
                 }

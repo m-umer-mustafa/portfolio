@@ -8,8 +8,8 @@ const Experience = () => {
       period: "2022 - 2026",
       title: "Bachelor of Science in Computer Science",
       institution: "FAST NUCES Islamabad",
-      description: "Currently pursuing a comprehensive Computer Science degree with focus on software engineering, algorithms, and machine learning.",
-      gpa: "6 Semesters Completed",
+      description: "Comprehensive Computer Science degree with focus on software engineering, algorithms, AI/ML, and full-stack development.",
+      gpa: "Graduated",
       highlights: [
         "Strong foundation in programming and software development",
         "Advanced coursework in AI/ML and data structures",
@@ -30,18 +30,19 @@ const Experience = () => {
   ];
 
   const technicalSkills = {
-    "Programming Languages": ["C/C++", "Python", "Java", "MASM 32-bit Assembly", "C#"],
-    "Frameworks & Libraries": ["CUDA Toolkit", "Node.js", "React.js", "SFM", "Express.js"],
-    "Tools & Technologies": ["Git", "Visual Studio", "Code::Blocks"],
+    "Programming Languages": ["C/C++", "Python", "Java", "MASM 32-bit Assembly", "C#", "TypeScript"],
+    "Frameworks & Libraries": ["CUDA Toolkit", "Node.js", "React.js", "SFM", "Express.js", "TanStack Query", "PyQt6", "PEFT (Hugging Face)"],
+    "Tools & Technologies": ["Git", "Visual Studio", "Code::Blocks", "Docker", "TensorRT", "Middleware Orchestration"],
     "Game Development": ["Collision Detection", "Particle Systems", "Behavior Design"],
-    "Databases": ["MySQL", "MongoDB"],
-    "Specializations": ["AI/ML & Computer Vision", "Deep Learning", "Image Processing", "High-Performance Computing"]
+    "Databases": ["MySQL", "MongoDB", "Supabase", "PostgreSQL", "FAISS"],
+    "AI & Computer Vision": ["Explainable AI (XAI)", "RAG Pipelines", "LLM Fine-Tuning (LoRA)", "NLP", "Deep Learning", "Image Processing", "High-Performance Computing"]
   };
 
   const interests = [
     "AI/ML & Computer Vision: Deep learning for image recognition, object detection, and semantic segmentation",
-    "Image Processing: Techniques for image enhancement, feature extraction, and pattern recognition", 
-    "High-Performance Computing: Leveraging CUDA and parallel computing for scalable AI solutions"
+    "LLM Engineering: LoRA fine-tuning, RAG architectures, and production-grade NLP pipelines",
+    "Full-Stack Development: Scalable React/TypeScript frontends and robust backend systems",
+    "High-Performance Computing: CUDA and parallel computing for scalable AI solutions"
   ];
 
   return (

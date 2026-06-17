@@ -23,20 +23,21 @@ const Hero = () => {
 
           {/* Title */}
           <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-portfolio-text-muted max-w-3xl animate-fade-in lg:mt-2" style={{ animationDelay: '0.3s' }}>
-            Computer Science Graduate & Software Developer
+            Full-Stack + AI/ML Engineer
           </h2>
 
           {/* Bio */}
           <div className="space-y-3 lg:space-y-2 max-w-5xl animate-fade-in lg:mt-3" style={{ animationDelay: '0.4s' }}>
             <p className="portfolio-text text-base sm:text-lg lg:text-xl lg:leading-relaxed">
-              I'm a passionate software developer with expertise in <span className="text-portfolio-accent">AI/ML</span>, 
-              <span className="text-portfolio-accent"> web development</span>, and <span className="text-portfolio-accent">system optimization</span>. 
-              I specialize in building efficient solutions using modern technologies like CUDA, React, Python, and C++.
+              I'm a CS graduate from FAST NUCES Islamabad with hands-on expertise in
+              full-stack web development and AI/ML engineering. I build scalable React/TypeScript
+              frontends, robust backend systems, and production-grade ML pipelines — from LoRA-finetuned
+              LLMs and RAG architectures to real-time web applications and GPU-accelerated computing.
             </p>
             <p className="portfolio-text text-sm sm:text-base lg:text-lg lg:leading-relaxed">
-              Currently focused on <span className="text-portfolio-accent">machine learning projects</span>, 
-              <span className="text-portfolio-accent"> neural networks</span>, and high-performance computing applications 
-              that solve real-world problems.
+              Currently seeking roles in Full-Stack Development or AI/ML Engineering — available
+              from July 2026. Open to collaboration on challenging projects involving LLMs, computer
+              vision, high-performance systems, or modern web stacks.
             </p>
           </div>
 
