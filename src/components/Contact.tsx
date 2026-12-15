@@ -10,7 +10,7 @@ const Contact = () => {
           {/* Section Header */}
           <div className="text-center space-y-4">
             <p className="text-portfolio-accent font-mono text-lg">
-              <span className="mr-4">04.</span>What's Next?
+              <span className="mr-4">03.</span>What's Next?
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold portfolio-heading">
               Get In Touch
@@ -133,7 +133,7 @@ const Contact = () => {
               Built with React, TypeScript & Tailwind CSS
             </p>
             <p className="portfolio-text font-mono text-sm mt-2">
-              © 2025 Muhammad Omer Mustafa
+              © {new Date().getFullYear()} Muhammad Omer Mustafa
             </p>
           </div>
         </div>

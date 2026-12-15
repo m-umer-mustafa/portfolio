@@ -3,6 +3,20 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 
 const Experience = () => {
+  const experience = [
+    {
+      period: "Jul 2025 - Sep 2025",
+      title: "Full Stack Developer Intern",
+      company: "DEN Internships (Remote)",
+      highlights: [
+        "Built and deployed 6+ full-stack web applications with React 18, TypeScript and Tailwind CSS, hosted on Vercel",
+        "Developed early versions of ReConnect and Pakistan Pulse News, later extended as personal projects",
+        "Also delivered an e-commerce storefront, a to-do app, an advanced calculator and a personal portfolio site"
+      ],
+      technologies: ["React 18", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"]
+    }
+  ];
+
   const education = [
     {
       period: "2022 - 2026",
@@ -34,6 +48,8 @@ const Experience = () => {
     "Frameworks & Libraries": ["CUDA Toolkit", "Node.js", "React.js", "SFM", "Express.js", "TanStack Query", "PyQt6", "PEFT (Hugging Face)"],
     "Tools & Technologies": ["Git", "Visual Studio", "Code::Blocks", "Docker", "TensorRT", "Middleware Orchestration"],
     "Game Development": ["Collision Detection", "Particle Systems", "Behavior Design"],
+    "ML Libraries": ["PyTorch", "TensorFlow", "Hugging Face Transformers", "Scikit-learn", "XGBoost", "LightGBM", "SHAP", "LangChain", "spaCy", "Microsoft Presidio"],
+    "Web & Backend": ["React 18", "TypeScript", "Tailwind CSS", "REST APIs", "Supabase", "Vite", "Vercel"],
     "Databases": ["MySQL", "MongoDB", "Supabase", "PostgreSQL", "FAISS"],
     "AI & Computer Vision": ["Explainable AI (XAI)", "RAG Pipelines", "LLM Fine-Tuning (LoRA)", "NLP", "Deep Learning", "Image Processing", "High-Performance Computing"]
   };
@@ -53,9 +69,56 @@ const Experience = () => {
           <div className="space-y-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold portfolio-heading">
               <span className="text-portfolio-accent font-mono text-base sm:text-lg md:text-xl mr-2 sm:mr-4">01.</span>
-              Education & Experience
+              Experience & Education
             </h2>
             <div className="w-32 h-px bg-portfolio-border"></div>
+          </div>
+
+          {/* Work Experience */}
+          <div className="space-y-12">
+            <h3 className="text-2xl font-bold portfolio-heading mb-8">Experience</h3>
+            <div className="space-y-12">
+              {experience.map((job, index) => (
+                <div key={index} className="portfolio-card group">
+                  <div className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <h4 className="text-lg sm:text-xl font-bold portfolio-heading group-hover:text-portfolio-accent transition-colors duration-300">
+                          {job.title}
+                        </h4>
+                        <p className="text-portfolio-accent font-mono text-xs sm:text-sm">
+                          {job.company}
+                        </p>
+                      </div>
+                      <div className="text-portfolio-text-muted font-mono text-xs sm:text-sm mt-2 sm:mt-0">
+                        {job.period}
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2">
+                      {job.highlights.map((highlight, i) => (
+                        <li key={i} className="flex items-start space-x-2 portfolio-text">
+                          <span className="text-portfolio-accent mt-2">▹</span>
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2">
+                      {job.technologies.map((tech) => (
+                        <Badge
+                          key={tech}
+                          variant="outline"
+                          className="border-portfolio-border text-portfolio-text-muted font-mono text-xs hover:border-portfolio-accent hover:text-portfolio-accent transition-colors duration-300"
+                        >
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Education Timeline */}

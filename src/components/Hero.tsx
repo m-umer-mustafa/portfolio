@@ -36,8 +36,9 @@ const Hero = () => {
             </p>
             <p className="portfolio-text text-sm sm:text-base lg:text-lg lg:leading-relaxed">
               Currently seeking roles in Full-Stack Development or AI/ML Engineering — available
-              from July 2026. Open to collaboration on challenging projects involving LLMs, computer
-              vision, high-performance systems, or modern web stacks.
+              immediately, on-site or hybrid in Islamabad or fully remote. Open to collaboration on
+              challenging projects involving LLMs, computer vision, high-performance systems, or
+              modern web stacks.
             </p>
           </div>
 
