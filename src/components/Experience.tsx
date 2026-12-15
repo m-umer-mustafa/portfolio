@@ -68,7 +68,7 @@ const Experience = () => {
           {/* Section Header */}
           <div className="space-y-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold portfolio-heading">
-              <span className="text-portfolio-accent font-mono text-base sm:text-lg md:text-xl mr-2 sm:mr-4">01.</span>
+              <span className="text-portfolio-accent font-mono text-base sm:text-lg md:text-xl mr-2 sm:mr-4">02.</span>
               Experience & Education
             </h2>
             <div className="w-32 h-px bg-portfolio-border"></div>
