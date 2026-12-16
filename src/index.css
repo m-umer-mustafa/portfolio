@@ -33,21 +33,21 @@
     /* map paper, ink, and the two lines */
     --paper: #f4f4f1;
     /* a soft graphite, like printed map ink: anything near black reads as a hole in the paper */
-    --ink: #3b3a36;
-    --ink-2: #5a5954;
+    --ink: #4a4944;
+    --ink-2: #615f5a;
     --ink-3: #6b6a65;
     --rule: #d8d7cf;
     /* the two lines, muted to sit on the warm paper (graphics: 3.6:1+; text versions 5.2:1+) */
-    --models: #3a8a68;
-    --web: #c95d66;
-    --models-ink: #2c6f53; /* line colour when used as text */
-    --web-ink: #a8464f;
+    --models: #45987a;
+    --web: #d36a74;
+    --models-ink: #2f7356; /* line colour when used as text */
+    --web-ink: #a94953;
     --station: #ffffff;
 
     /* by day the terminus is a sheet of the same paper, one shade deeper, not a black slab */
     --foot-bg: #e9e8e1;
-    --foot-ink: #3b3a36;
-    --foot-ink-2: #5d5c56;
+    --foot-ink: #4a4944;
+    --foot-ink-2: #5f5e58;
     --foot-rule: #d3d2c9;
 
     /* motion (emil-design-eng / animate) */
@@ -64,15 +64,15 @@
 
     /* shadcn tokens kept for the toaster primitives */
     --background: 60 9% 95%;
-    --foreground: 48 6% 15%;
+    --foreground: 50 4% 28%;
     --card: 60 9% 95%;
-    --card-foreground: 48 6% 15%;
+    --card-foreground: 50 4% 28%;
     --popover: 60 9% 95%;
-    --popover-foreground: 48 6% 15%;
-    --primary: 48 6% 15%;
+    --popover-foreground: 50 4% 28%;
+    --primary: 50 4% 28%;
     --primary-foreground: 60 9% 95%;
     --secondary: 60 6% 91%;
-    --secondary-foreground: 48 6% 15%;
+    --secondary-foreground: 50 4% 28%;
     --muted: 60 6% 91%;
     --muted-foreground: 60 3% 41%;
     --accent: 158 85% 26%;
@@ -81,7 +81,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 60 7% 83%;
     --input: 60 7% 83%;
-    --ring: 48 6% 15%;
+    --ring: 50 4% 28%;
     --radius: 0.5rem;
 
     color-scheme: light;
@@ -567,7 +567,9 @@
 @layer components {
   .hero {
     position: relative;
-    min-height: max(100svh, 760px);
+    /* fits the first screen, so the map's lower stations and the legend are never below the
+       fold on a short laptop window; the map scales down with it (meet) */
+    min-height: max(100svh, 560px);
     padding-top: var(--header-h);
     overflow: hidden;
   }
