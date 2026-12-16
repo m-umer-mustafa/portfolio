@@ -1,357 +1,1625 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Portfolio Design System - Dark theme with emerald accents */
-
-@layer base {
-  :root {
-    --background: 217 33% 17%;
-    --foreground: 220 38% 97%;
-
-    --card: 217 33% 20%;
-    --card-foreground: 220 38% 97%;
-
-    --popover: 217 33% 20%;
-    --popover-foreground: 220 38% 97%;
-
-    --primary: 158 64% 52%;
-    --primary-foreground: 217 33% 17%;
-
-    --secondary: 217 33% 22%;
-    --secondary-foreground: 220 38% 97%;
-
-    --muted: 217 33% 25%;
-    --muted-foreground: 220 15% 65%;
-
-    --accent: 158 64% 52%;
-    --accent-foreground: 217 33% 17%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 25%;
-    --input: 217 33% 25%;
-    --ring: 158 64% 52%;
-
-    --radius: 0.5rem;
-
-    /* Portfolio specific tokens */
-    --portfolio-bg: 217 33% 17%;
-    --portfolio-bg-light: 217 33% 20%;
-    --portfolio-text: 220 38% 97%;
-    --portfolio-text-muted: 220 15% 65%;
-    --portfolio-accent: 158 64% 52%;
-    --portfolio-accent-dim: 158 64% 42%;
-    --portfolio-border: 217 33% 25%;
-
-    /* Shadows and effects */
-    --shadow-glow: 0 0 40px hsl(158 64% 52% / 0.15);
-    --shadow-card: 0 10px 30px -10px hsl(217 33% 10% / 0.5);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Typography */
-    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .light {
-    --background: 220 14% 98%;
-    --foreground: 217 33% 17%;
-    --card: 0 0% 100%;
-    --card-foreground: 217 33% 17%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 217 33% 17%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 13% 95%;
-    --secondary-foreground: 217 33% 17%;
-    --muted: 220 13% 95%;
-    --muted-foreground: 215 14% 47%;
-    --accent: 199 89% 48%;
-    --accent-foreground: 0 0% 100%;
-    --border: 220 13% 82%;
-    --input: 220 13% 82%;
-    --ring: 199 89% 48%;
-
-    /* Portfolio specific tokens for light mode */
-    --portfolio-bg: 220 14% 98%;
-    --portfolio-bg-light: 0 0% 100%;
-    --portfolio-text: 217 33% 17%;
-    --portfolio-text-muted: 215 14% 47%;
-    --portfolio-accent: 199 89% 48%;
-    --portfolio-accent-dim: 199 89% 39%;
-    --portfolio-border: 220 13% 82%;
-  }
+/* fix-layout-shift: Hanken Grotesk arrives late on a slow connection and swaps in over the
+   fallback. These fallback faces are Arial resized to Hanken's measured width and vertical
+   metrics (ascent 1.00, descent 0.30), so the swap no longer moves the nav or reflows text.
+   Bold weights match Arial Bold: Arial has no 800, and Windows would pick Arial Black. */
+@font-face {
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 500;
+  size-adjust: 100.35%;
+  ascent-override: 99.65%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 501 900;
+  size-adjust: 96.5%;
+  ascent-override: 103.6%;
+  descent-override: 31.1%;
+  line-gap-override: 0%;
 }
 
+/* ------------------------------------------------------------------
+   Two-line map: tokens
+   ------------------------------------------------------------------ */
 @layer base {
+  :root {
+    /* map paper, ink, and the two lines */
+    --paper: #f4f4f1;
+    /* a warm charcoal, like printed map ink: near-black #121212 read as a hole in the paper */
+    --ink: #2a2925;
+    --ink-2: #504f4a;
+    --ink-3: #6b6a64;
+    --rule: #d8d7cf;
+    --models: #0a7c55;
+    --web: #d1495b;
+    --models-ink: #08664a; /* line colour when used as text */
+    --web-ink: #b3384b;
+    --station: #ffffff;
+
+    /* by day the terminus is a sheet of the same paper, one shade deeper, not a black slab */
+    --foot-bg: #e9e8e1;
+    --foot-ink: #2a2925;
+    --foot-ink-2: #5a5953;
+    --foot-rule: #d3d2c9;
+
+    /* motion (emil-design-eng / animate) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --t-press: 160ms;
+    --t-hover-in: 150ms;
+    --t-hover-out: 120ms;
+    --t-pop: 180ms;
+
+    --header-h: 72px;
+    --gutter: clamp(20px, 4.2vw, 60px);
+    --max: 1440px;
+
+    /* shadcn tokens kept for the toaster primitives */
+    --background: 60 9% 95%;
+    --foreground: 48 6% 15%;
+    --card: 60 9% 95%;
+    --card-foreground: 48 6% 15%;
+    --popover: 60 9% 95%;
+    --popover-foreground: 48 6% 15%;
+    --primary: 48 6% 15%;
+    --primary-foreground: 60 9% 95%;
+    --secondary: 60 6% 91%;
+    --secondary-foreground: 48 6% 15%;
+    --muted: 60 6% 91%;
+    --muted-foreground: 60 3% 41%;
+    --accent: 158 85% 26%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 352 60% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 7% 83%;
+    --input: 60 7% 83%;
+    --ring: 48 6% 15%;
+    --radius: 0.5rem;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --paper: #121417;
+    --ink: #edede8;
+    --ink-2: #b7b8b2;
+    --ink-3: #a3a59f; /* 7.4:1 on the night ground */
+    --rule: #2c3036;
+    --models: #2fb582;
+    --web: #f0677b;
+    --models-ink: #4cc795;
+    --web-ink: #f58595;
+    --station: #121417;
+
+    /* the footer stays a dark inset panel on the night map, lifted off the ground */
+    --foot-bg: #1c1f24;
+    --foot-ink: #f4f4f1;
+    --foot-ink-2: #a9aba6;
+    --foot-rule: #343840;
+
+    --background: 216 12% 8%;
+    --foreground: 60 9% 92%;
+    --card: 216 12% 8%;
+    --card-foreground: 60 9% 92%;
+    --popover: 216 12% 10%;
+    --popover-foreground: 60 9% 92%;
+    --primary: 60 9% 92%;
+    --primary-foreground: 216 12% 8%;
+    --secondary: 216 10% 12%;
+    --secondary-foreground: 60 9% 92%;
+    --muted: 216 10% 12%;
+    --muted-foreground: 60 3% 56%;
+    --border: 216 10% 19%;
+    --input: 216 10% 19%;
+    --ring: 60 9% 92%;
+
+    color-scheme: dark;
+  }
+
+  /* apple-design: with "increase contrast" on, secondary text joins the primary ink and
+     hairlines become defined edges, in both themes */
+  @media (prefers-contrast: more) {
+    :root,
+    .dark {
+      --ink-2: var(--ink);
+      --ink-3: var(--ink);
+      --rule: color-mix(in srgb, var(--ink) 60%, var(--paper));
+      --foot-ink-2: var(--foot-ink);
+      --foot-rule: color-mix(in srgb, var(--foot-ink) 60%, var(--foot-bg));
+    }
+  }
+
   * {
     @apply border-border;
   }
 
+  html {
+    background: var(--paper);
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+    /* mobile-native: no translucent flash on tap; every control has its own :active */
+    -webkit-tap-highlight-color: transparent;
+    /* a scrolling document: pull-to-refresh stays welcome, so no overscroll-behavior here */
+  }
+
+  /* mobile-native: no double-tap-zoom wait on controls, and a long press on a control
+     never selects its label or pops the link callout (content text stays selectable) */
+  a,
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  button,
+  .btn,
+  .icon-btn,
+  .copy-btn,
+  .nav__link,
+  .map__station {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-portfolio-bg text-portfolio-text font-sans antialiased relative overflow-x-hidden;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: linear-gradient(-45deg,
-      hsl(var(--portfolio-bg)),
-      hsl(var(--portfolio-bg-light)),
-      hsl(var(--portfolio-accent-dim)),
-      hsl(var(--portfolio-bg))
-    );
-    background-size: 400% 400%;
-    animation: gradient-animation 15s ease infinite;
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Hanken Grotesk', 'Hanken Grotesk Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Theme transition animation */
-  html {
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  ::selection {
+    background: var(--models);
+    color: #fff;
   }
 
-  html.changing-theme {
-    transform: scale(1.02);
-    opacity: 0.9;
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  html.changing-theme body {
-    filter: blur(2px);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  @keyframes gradient-animation {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  p {
+    text-wrap: pretty;
   }
+}
 
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Cursor lighting effect */
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
+/* ------------------------------------------------------------------
+   Shared atoms
+   ------------------------------------------------------------------ */
+@layer components {
+  .wrap {
     width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-                hsl(var(--portfolio-accent) / 0.08), 
-                hsl(var(--portfolio-accent) / 0.04) 40%, 
-                transparent 80%);
+    max-width: var(--max);
+    margin-inline: auto;
+    /* landscape phones: keep content clear of the notch (viewport-fit=cover is set) */
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+      max(var(--gutter), env(safe-area-inset-right, 0px));
   }
 
-  /* Theme transition overlay */
-  .theme-changing::before {
-    content: '';
+  .skip-link {
+    position: absolute;
+    left: var(--gutter);
+    top: -100px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .skip-link:focus-visible {
+    top: 12px;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Buttons: one pair. Press feedback on every pointer (emil: scale .97) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.005em;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      transform var(--t-press) var(--ease-out),
+      background-color var(--t-hover-out) ease,
+      color var(--t-hover-out) ease;
+  }
+  .btn--solid {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn--line {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn--solid:hover {
+      background: color-mix(in srgb, var(--ink) 84%, var(--paper));
+      transition-duration: var(--t-press), var(--t-hover-in), var(--t-hover-in);
+    }
+    .btn--line:hover {
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
+      transition-duration: var(--t-press), var(--t-hover-in), var(--t-hover-in);
+    }
+  }
+
+  /* Links: one look. An underline draws left to right, leaves to the right. */
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    /* remove-animations: a hover seen tens of times a visit stays at the hover token */
+    transition: background-size var(--t-hover-in) var(--ease-out);
+  }
+  .link--rest {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(color-mix(in srgb, currentColor 28%, transparent), color-mix(in srgb, currentColor 28%, transparent));
+    background-size:
+      0% 1.5px,
+      100% 1px;
+    background-position:
+      0 100%,
+      0 100%;
+  }
+  .link:focus-visible,
+  .link:active {
+    background-size: 100% 1.5px;
+  }
+  .link--rest:focus-visible,
+  .link--rest:active {
+    background-size:
+      100% 1.5px,
+      100% 1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      background-size: 100% 1.5px;
+    }
+    .link--rest:hover {
+      background-size:
+        100% 1.5px,
+        100% 1px;
+    }
+  }
+
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    min-height: 44px;
+  }
+  /* remove-animations: no arrow nudge on hover; the underline already answers the pointer */
+  .arrow-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* A line roundel: the map's own icon for a line */
+  .roundel {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 7px solid var(--c);
+    background: var(--station);
+    flex: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Header
+   ------------------------------------------------------------------ */
+@layer components {
+  .site-header {
     position: fixed;
-    top: 0;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: var(--paper);
+    padding-top: env(safe-area-inset-top);
+  }
+  /* apple-design: a scroll-edge fade instead of a hard divider, only once content scrolls under */
+  .site-header::after {
+    content: '';
+    position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    z-index: 999;
-    background: radial-gradient(
-      circle at var(--theme-change-x) var(--theme-change-y),
-      transparent 0%,
-      hsl(var(--portfolio-bg)) 100%
-    );
+    top: 100%;
+    height: 18px;
+    background: linear-gradient(var(--paper), color-mix(in srgb, var(--paper) 0%, transparent));
     opacity: 0;
-    clip-path: circle(0% at var(--theme-change-x) var(--theme-change-y));
-    animation: theme-change 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  @keyframes theme-change {
-    0% {
-      opacity: 1;
-      clip-path: circle(0% at var(--theme-change-x) var(--theme-change-y));
-    }
-    100% {
-      opacity: 1;
-      clip-path: circle(170% at var(--theme-change-x) var(--theme-change-y));
-    }
-  }
-
-  /* Smooth color transitions */
-  :root {
-    --theme-transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-                       color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                       border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  body * {
-    transition: var(--theme-transition);
-  }
-
-  /* Theme transition animation */
-  html {
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  html.changing-theme {
-    transform: scale(1.01);
-    opacity: 0.95;
-  }
-}
-
-@keyframes float-clouds {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(10px, -10px); }
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
-}
-
-@layer components {
-  .portfolio-heading {
-    @apply text-portfolio-text font-semibold tracking-tight;
-  }
-
-  .portfolio-text {
-    @apply text-portfolio-text-muted leading-relaxed;
-  }
-
-  .portfolio-accent {
-    @apply text-portfolio-accent;
-  }
-
-  .portfolio-card {
-    @apply bg-portfolio-bg-light border border-portfolio-border rounded-lg p-6 transition-all duration-300;
-  }
-
-  .portfolio-card:hover {
-    @apply transform -translate-y-1 shadow-lg;
-    box-shadow: var(--shadow-card);
-  }
-
-  .nav-link {
-    @apply text-portfolio-text-muted hover:text-portfolio-accent transition-colors duration-300 font-medium;
-  }
-
-  .nav-link.active {
-    @apply text-portfolio-accent;
-  }
-
-  .glow-effect {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .header-blur {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background: hsla(var(--portfolio-bg) / 0.8);
-    border-bottom: 1px solid hsla(var(--portfolio-border) / 0.5);
-    transition: all 0.3s ease;
-  }
-
-  .project-card-active {
-    @apply transform scale-105 shadow-2xl;
-    box-shadow: 0 25px 50px -12px hsla(var(--portfolio-accent) / 0.25);
-  }
-
-  .project-card-inactive {
-    @apply transform scale-95 opacity-60;
-  }
-
-  .light .clouds {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 90%;
+    transition: opacity 200ms ease;
     pointer-events: none;
-    background: 
-      radial-gradient(circle at 20% 20%, hsla(0, 0%, 100%, 0.3) 0%, transparent 50%),
-      radial-gradient(circle at 40% 40%, hsla(0, 0%, 100%, 0.3) 0%, transparent 60%),
-      radial-gradient(circle at 30% 60%, hsla(0, 0%, 100%, 0.3) 0%, transparent 40%);
-    animation: float-clouds 20s ease-in-out infinite;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-    z-index: 0;
-    
   }
-
-  .dark .stars {
-    position: fixed;
-    top: 0;
-    left: 50%; /* Start from middle */
-    width: 50%; /* Limit width to right half */
-    height: 100%;
-    pointer-events: none;
-    background-image: 
-      radial-gradient(1px 1px at 60% 10%, hsl(var(--portfolio-accent) / 0.3) 50%, transparent 50%),
-      radial-gradient(1px 1px at 70% 30%, hsl(var(--portfolio-accent) / 0.3) 50%, transparent 50%),
-      radial-gradient(2px 2px at 80% 70%, hsl(var(--portfolio-accent) / 0.3) 50%, transparent 50%),
-      radial-gradient(2px 2px at 65% 20%, hsl(var(--portfolio-accent) / 0.3) 50%, transparent 50%),
-      radial-gradient(1px 1px at 90% 40%, hsl(var(--portfolio-accent) / 0.3) 50%, transparent 50%),
-      radial-gradient(1px 1px at 75% 90%, hsl(var(--portfolio-accent) / 0.3) 50%, transparent 50%);
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-    z-index: 0;
-  }
-
-  .light .clouds.visible {
-    opacity: 0.5;
-  }
-
-  .dark .stars.visible {
+  .site-header[data-scrolled='true']::after {
     opacity: 1;
-    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  .site-header__bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    min-height: 44px;
+  }
+  .brand__mark {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.2vw, 34px);
+  }
+  .nav__link {
+    position: relative;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    transition: color var(--t-hover-out) ease;
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--t-hover-in) var(--ease-out);
+  }
+  .nav__link[aria-current='true'] {
+    color: var(--ink);
+  }
+  .nav__link[aria-current='true']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav__link:hover {
+      color: var(--ink);
+      transition-duration: var(--t-hover-in);
+    }
+    .nav__link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  .nav__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .header-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--ink);
+    transition:
+      transform var(--t-press) var(--ease-out),
+      background-color var(--t-hover-out) ease;
+  }
+  .icon-btn:active {
+    transform: scale(0.96); /* review-animations: press feedback stays subtle, 0.95-0.98 */
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover {
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
+    }
+  }
+  .icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  /* theme icons cross-fade with a touch of blur (emil: blur masks the swap) */
+  .swap {
+    display: grid;
+  }
+  .swap > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 200ms ease,
+      filter 200ms ease,
+      transform 200ms var(--ease-out);
+  }
+  .swap > [data-on='false'] {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scale(0.85);
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: 49;
+    background: var(--paper);
+    padding: 24px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    transition:
+      opacity 160ms ease,
+      transform 160ms var(--ease-out),
+      visibility 0s linear 160ms;
+  }
+  .mobile-menu[data-open='true'] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition:
+      opacity 220ms ease,
+      transform 260ms var(--ease-drawer),
+      visibility 0s;
+  }
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    min-height: 60px;
+    border-bottom: 1px solid var(--rule);
+  }
+  /* choreograph: one entrance per container. The panel carries its items; they never stagger
+     (a menu is opened often, and a cascade would make every open wait) */
+  .mobile-menu a.btn {
+    margin-top: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    min-height: 52px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .nav {
+      display: none;
+    }
+    .menu-btn {
+      display: inline-grid;
+    }
   }
 }
 
-/* Animation keyframes */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+/* ------------------------------------------------------------------
+   Hero and map
+   ------------------------------------------------------------------ */
+@layer components {
+  .hero {
+    position: relative;
+    min-height: max(100svh, 760px);
+    padding-top: var(--header-h);
+    overflow: hidden;
+  }
+  .hero__text {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(28px, 5.5vh, 64px);
+    pointer-events: none;
+  }
+  .hero__text > * {
+    pointer-events: auto;
+  }
+  .hero__title {
+    font-size: clamp(2.75rem, 6.1vw, 5.75rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    max-width: 9.5em;
+  }
+  .hero__intro {
+    margin-top: 22px;
+    max-width: 34rem;
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .hero__intro strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero__actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* no stacking context here: the map drawing sits under the hero text (z 1 < 2), while the
+     station panel (z 5) rises above the text so it never reads as see-through */
+  .hero__map {
+    position: absolute;
+    inset: var(--header-h) 0 0 0;
+  }
+  .hero__map > .map {
+    z-index: 1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .map--phone {
+    display: none;
+  }
+
+  .legend {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    bottom: 28px;
+    display: flex;
+    gap: 22px;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em; /* apple-design: small text tracks slightly open */
+    color: var(--ink-2);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .legend__swatch {
+    width: 30px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--c);
+  }
+
+  /* map drawing */
+  .map__line {
+    fill: none;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .map__station circle {
+    fill: var(--station);
+    stroke: var(--ink);
+    stroke-width: 5;
+    transition:
+      fill var(--t-hover-out) ease,
+      transform var(--t-pop) var(--ease-out);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .map__station {
+    cursor: pointer;
+    outline: none;
+  }
+  .map__station .map__hit {
+    fill: transparent;
+    stroke: none;
+  }
+  .map__station[data-active='true'] circle:not(.map__hit) {
+    fill: var(--c);
+    transform: scale(1.18);
+  }
+  /* feedback on touch-down: on phones the panel is hidden and a tap jumps to the stop,
+     so the roundel itself confirms the press (subtle, ease-out, from where it is) */
+  .map__station:active circle:not(.map__hit) {
+    fill: var(--c);
+    transform: scale(0.94);
+    transition-duration: var(--t-press);
+  }
+  .map__station:focus-visible .map__ring {
+    stroke: var(--ink);
+    stroke-width: 4;
+    fill: none;
+    opacity: 1;
+  }
+  .map__ring {
+    opacity: 0;
+  }
+  .map__label {
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 700;
+    fill: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .map__note {
+    font-size: 17px;
+    font-weight: 500;
+    fill: var(--ink-2);
+  }
+  .map__note--strong {
+    fill: var(--c-ink);
+    font-weight: 700;
+  }
+  .map__here-ring {
+    fill: var(--station);
+    stroke: var(--ink);
+    stroke-width: 7;
+  }
+  .map__ping {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 4;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map__ping {
+      animation: here-ping 1700ms var(--ease-out) 1300ms 3;
+    }
+  }
+  .map__here-label {
+    font-size: 19px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  /* entrance: the lines draw once from their termini; stations land as the line passes */
+  @media (prefers-reduced-motion: no-preference) {
+    /* four arms draw from their termini into the interchange. ease-out-cubic, not the
+       strong ease-out: a stronger curve spends the whole draw in its first 100ms */
+    .js .map[data-enter] .map__line:not(.map__line--still) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw-line 800ms cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0ms) both;
+    }
+    .js .map[data-enter] .map__pop {
+      animation: station-in 320ms var(--ease-out) var(--d, 0ms) both;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .js [data-enter-text] > * {
+      animation: rise-in 520ms var(--ease-out) var(--d, 0ms) both;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-enter-text] > *,
+    .js .map[data-enter] .map__pop {
+      animation: fade-in 240ms ease both;
+    }
+  }
+
+  /* the station panel: anchored to its station, scales from it (emil: origin-aware popover) */
+  .station-panel {
+    position: absolute;
+    z-index: 5;
+    width: 300px;
+    padding: 18px 20px 16px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.96);
+    transform-origin: var(--origin, 50% 100%);
+    transition:
+      opacity 120ms ease,
+      transform 120ms var(--ease-out);
+  }
+  .station-panel[data-open='true'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 160ms ease,
+      transform 180ms var(--ease-out);
+  }
+  .station-panel[data-instant='true'] {
+    transition-duration: 0ms;
+  }
+  .station-panel__line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    color: var(--c-ink);
+  }
+  .station-panel__line .roundel {
+    width: 16px;
+    height: 16px;
+    border-width: 4px;
+  }
+  .station-panel__name {
+    margin-top: 6px;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .station-panel__sum {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .station-panel__metric {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .station-panel__metric b {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .station-panel__metric span {
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      min-height: 0;
+      overflow: visible;
+    }
+    .hero__map {
+      position: relative;
+      inset: auto;
+      /* the top ~30% of the desktop map's viewBox is empty (it sits beside the text on
+         wide screens); stacked, pull the map up into that band. % margins follow width */
+      margin-top: calc(28px - 15%);
+      aspect-ratio: 1440 / 820;
+    }
+    .legend {
+      position: static;
+      margin: 10px var(--gutter) 0;
+      flex-wrap: wrap;
+    }
+    .station-panel {
+      display: none;
+    }
+  }
+  @media (max-width: 639px) {
+    .map--desk {
+      display: none;
+    }
+    .map--phone {
+      display: block;
+    }
+    .hero__map {
+      aspect-ratio: 390 / 540;
+      margin-top: 18px;
+    }
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+    .legend {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
 }
 
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px hsla(var(--portfolio-accent) / 0.3); }
-  50% { box-shadow: 0 0 30px hsla(var(--portfolio-accent) / 0.5); }
+/* ------------------------------------------------------------------
+   Line sections (Models line, Web line)
+   ------------------------------------------------------------------ */
+@layer components {
+  .section {
+    padding-block: clamp(88px, 12vw, 160px) 0;
+  }
+  /* the intro reads under its heading on the content's left line (taste gate: edge-left) */
+  .section__head {
+    display: grid;
+    gap: 16px;
+    padding-bottom: 36px;
+  }
+  .section__title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .section__title .roundel {
+    width: clamp(30px, 3.2vw, 46px);
+    height: clamp(30px, 3.2vw, 46px);
+    border-width: clamp(8px, 0.9vw, 12px);
+  }
+  .section__lede {
+    max-width: 40rem;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+
+  /* the rail's stations sit on the content's left edge, under the title roundel (taste: off-grid) */
+  .stops {
+    position: relative;
+    --rail-x: 15px;
+  }
+  /* the line itself runs down the list */
+  .stops::before,
+  .stops::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail-x) - 8px);
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    border-radius: 99px;
+    background: var(--c);
+  }
+  .stops::after {
+    display: none;
+  }
+  /* reading down the list fills the line to the middle of the screen, over a faint track
+     (scroll-driven, reverses on the way back up; compositor only) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .stops::after {
+        display: block;
+        z-index: -1;
+        background: color-mix(in srgb, var(--c) 24%, transparent);
+      }
+      .stops {
+        isolation: isolate;
+      }
+      .stops::before {
+        transform-origin: 50% 0;
+        animation: fill-y linear both;
+        animation-timeline: view();
+        animation-range: cover 50vh cover calc(100% - 50vh);
+      }
+    }
+  }
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 76px minmax(150px, 210px) minmax(0, 1fr) minmax(200px, 280px);
+    gap: 0 clamp(20px, 3vw, 48px);
+    padding-block: 34px;
+    border-top: 1px solid var(--rule);
+  }
+  .stop:first-child {
+    border-top: 0;
+  }
+  .stop__dot {
+    position: absolute;
+    left: calc(var(--rail-x) - 15px);
+    top: 40px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--station);
+    border: 6px solid var(--ink);
+    transition:
+      background-color var(--t-hover-out) ease,
+      transform var(--t-pop) var(--ease-out);
+  }
+  .stop:focus-within .stop__dot {
+    background: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .stop:hover .stop__dot {
+      background: var(--ink);
+      transform: scale(1.1);
+      transition-duration: var(--t-hover-in);
+    }
+  }
+  .stop:target .stop__dot {
+    background: var(--ink);
+  }
+  .stop__meta {
+    grid-column: 2;
+    padding-top: 8px;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stop__meta b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .stop__body {
+    grid-column: 3;
+    min-width: 0;
+  }
+  .stop__name {
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .stop__sum {
+    margin-top: 10px;
+    font-size: 1.125rem;
+    max-width: 40rem;
+  }
+  .stop__details {
+    margin-top: 10px;
+    color: var(--ink-2);
+    max-width: 40rem;
+    display: grid;
+    gap: 6px;
+  }
+  .stop__stack {
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+  .stop__stack li {
+    display: inline;
+  }
+  .stop__stack li + li::before {
+    content: ' · ';
+    padding-inline: 2px;
+  }
+  .stop__links {
+    margin-top: 10px;
+    display: flex;
+    gap: 22px;
+  }
+  .stop__metric {
+    grid-column: 4;
+    padding-top: 4px;
+  }
+  .stop__value {
+    display: block;
+    /* a stat reads as data: never larger than the section heading */
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--c-ink);
+  }
+  .stop__label {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    max-width: 16rem;
+  }
+  .stop__extra {
+    margin-top: 14px;
+    display: grid;
+    gap: 4px;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .stop__extra b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1023px) {
+    .stop {
+      grid-template-columns: 64px minmax(0, 1fr) minmax(0, 220px);
+    }
+    /* narrow rows read name first: the body's children join the row grid so the
+       date line can sit under the name instead of above it */
+    .stop__body {
+      display: contents;
+    }
+    .stop__body > *,
+    .stop__meta {
+      grid-column: 2;
+    }
+    .stop__name {
+      order: 1;
+    }
+    .stop__meta {
+      order: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      padding-top: 8px;
+    }
+    .stop__sum {
+      order: 3;
+    }
+    .stop__details {
+      order: 5;
+    }
+    .stop__stack {
+      order: 6;
+    }
+    .stop__links {
+      order: 7;
+    }
+    .stop__metric {
+      grid-column: 3;
+      grid-row: 1 / span 6;
+    }
+  }
+  @media (max-width: 720px) {
+    .stops {
+      --rail-x: 12px;
+    }
+    .stops::before,
+    .stops::after {
+      width: 12px;
+      left: calc(var(--rail-x) - 6px);
+    }
+    .stop__dot {
+      left: calc(var(--rail-x) - 12px);
+      width: 24px;
+      height: 24px;
+      border-width: 5px;
+      top: 36px;
+    }
+    .stop {
+      grid-template-columns: 40px minmax(0, 1fr);
+      padding-block: 30px;
+    }
+    /* phone: name, date line, summary, then the number it was judged on */
+    .stop__metric {
+      grid-column: 2;
+      grid-row: auto;
+      order: 4;
+      padding-top: 0;
+      margin-top: 18px;
+    }
+  }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+/* ------------------------------------------------------------------
+   Route so far
+   ------------------------------------------------------------------ */
+@layer components {
+  .route {
+    position: relative;
+    padding-top: 56px;
+  }
+  .route__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  /* the track starts on the content's left edge, like the dates under it (taste: off-grid) */
+  .route__track,
+  .route__fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14px;
+    height: 12px;
+    border-radius: 99px;
+  }
+  .route__track {
+    background: var(--rule);
+  }
+  .route__fill {
+    background: var(--ink);
+    transform-origin: left center;
+  }
+  /* the section's own moment: the route fills as it scrolls through (scroll-driven, compositor) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .route__fill {
+        animation: fill-x linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 55%;
+      }
+    }
+  }
+  .route__stop {
+    position: relative;
+  }
+  .route__dot {
+    position: absolute;
+    top: -56px;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--station);
+    border: 7px solid var(--ink);
+  }
+  .route__stop--now .route__dot {
+    background: var(--ink);
+  }
+  .route__when {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .route__title {
+    margin-top: 6px;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .route__place {
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .route {
+      padding-top: 0;
+      padding-left: 58px;
+    }
+    .route__list {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+    .route__track,
+    .route__fill {
+      left: 14px;
+      right: auto;
+      top: 8px;
+      bottom: 8px;
+      width: 12px;
+      height: auto;
+    }
+    .route__fill {
+      transform-origin: center top;
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .route__fill {
+          animation-name: fill-y;
+          animation-range: entry 20% cover 70%;
+        }
+      }
+    }
+    .route__dot {
+      top: 2px;
+      left: -56px;
+    }
+  }
 }
 
-.animate-glow-pulse {
-  animation: glow-pulse 2s ease-in-out infinite;
+/* ------------------------------------------------------------------
+   Toolkit (the map legend)
+   ------------------------------------------------------------------ */
+@layer components {
+  .kit {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kit__group {
+    padding: 26px 28px 30px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kit__group:not(:nth-child(3n + 1)) {
+    padding-left: 28px;
+    border-left: 1px solid var(--rule);
+  }
+  .kit__name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+  .kit__key {
+    width: 26px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--c);
+    flex: none;
+    transform-origin: left center;
+  }
+  /* each key draws in like a short stretch of its line as its group scrolls into view
+     (scroll-driven, so it reverses on the way back up; compositor only) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .kit__key {
+        animation: fill-x linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 30%;
+      }
+    }
+  }
+
+  .toolkit__cta {
+    margin-top: 40px;
+  }
+  .kit__key--both {
+    background: linear-gradient(90deg, var(--models) 0 50%, var(--web) 50% 100%);
+  }
+  .kit__items {
+    margin-top: 12px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .kit__items li {
+    display: inline;
+  }
+  .kit__items li + li::before {
+    content: ' · ';
+    padding-inline: 2px;
+    color: var(--ink-3);
+  }
+  /* label above the list, both on the content's left line */
+  .interests {
+    margin-top: 40px;
+    display: grid;
+    gap: 12px;
+  }
+  /* one size per heading level (taste: heading-scale): every h3 matches the project names */
+  .interests h3 {
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .interests ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 40px;
+    color: var(--ink-2);
+  }
+  @media (max-width: 960px) {
+    .kit {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kit__group:not(:nth-child(3n + 1)) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .kit__group:nth-child(2n) {
+      padding-left: 24px;
+      border-left: 1px solid var(--rule);
+    }
+  }
+  @media (max-width: 640px) {
+    .kit {
+      grid-template-columns: 1fr;
+    }
+    .kit__group:nth-child(2n) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .interests,
+    .interests ul {
+      grid-template-columns: 1fr;
+    }
+  }
 }
 
-.animate-twinkle {
-  animation: twinkle 2s ease-in-out infinite;
+/* ------------------------------------------------------------------
+   Footer: the terminus
+   ------------------------------------------------------------------ */
+@layer components {
+  .foot {
+    padding: clamp(96px, 12vw, 168px) clamp(8px, 1.1vw, 16px) clamp(8px, 1.1vw, 16px);
+  }
+  .foot__panel {
+    position: relative;
+    overflow: hidden;
+    background: var(--foot-bg);
+    color: var(--foot-ink);
+    border-radius: clamp(20px, 2.4vw, 36px);
+    padding-top: clamp(56px, 7vw, 104px);
+    box-shadow: inset 0 0 0 1px var(--foot-rule);
+  }
+  .foot__panel ::selection {
+    background: var(--web);
+    color: #fff;
+  }
+  .foot__panel :focus-visible {
+    outline-color: var(--foot-ink);
+  }
+  /* both lines run into the terminus and stop on a bar */
+  .foot__lines {
+    position: absolute;
+    top: 0;
+    left: clamp(20px, 6vw, 96px);
+    display: flex;
+    gap: 14px;
+    height: clamp(30px, 4vw, 56px);
+  }
+  .foot__lines span {
+    width: 14px;
+    background: var(--c);
+    border-radius: 0 0 99px 99px;
+    position: relative;
+  }
+  .foot__lines span::after {
+    content: '';
+    position: absolute;
+    left: -9px;
+    right: -9px;
+    bottom: 0;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--c);
+  }
+
+  .foot__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px clamp(24px, 3vw, 48px);
+  }
+  .foot__label {
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    color: var(--foot-ink-2);
+    margin-bottom: 18px;
+  }
+  .foot__big {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  /* the column is the size reference, so the address always fits on one line beside or above
+     its copy pill: about 17 widths of the font size, at most 1.75rem */
+  .foot__main {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  .foot__big-link {
+    font-size: clamp(1rem, 5.6cqi, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .foot__email-row {
+    display: flex;
+    align-items: center;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+  }
+  /* the copy pill sits on the address's line wherever both fit, and drops under it where not */
+  .foot__email-row .copy-btn {
+    flex-shrink: 0;
+  }
+  /* the page's secondary button, in panel ink: same shape, height and label size as .btn--line
+     (taste: one primary and one secondary button style) */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 2px solid var(--foot-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--foot-ink);
+    transition:
+      transform var(--t-press) var(--ease-out),
+      background-color var(--t-hover-out) ease;
+  }
+  .copy-btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .copy-btn:hover {
+      background: color-mix(in srgb, var(--foot-ink) 9%, transparent);
+      transition-duration: var(--t-press), var(--t-hover-in);
+    }
+  }
+  .copy-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .copy-btn .swap {
+    width: 18px;
+    height: 18px;
+  }
+  .foot__list {
+    display: grid;
+    gap: 4px;
+  }
+  .foot__list a {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+  }
+  .foot__list p {
+    color: var(--foot-ink-2);
+  }
+  .foot__base {
+    margin-top: clamp(56px, 8vw, 112px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: var(--foot-ink-2);
+  }
+  .foot__base a {
+    color: var(--foot-ink);
+    font-weight: 600;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
+  }
+  .foot__base a svg {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--t-hover-out) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .foot__base a:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+  /* the wordmark: full width, cropped by the panel's bottom edge */
+  .foot__mark {
+    display: block;
+    width: calc(100% - 2 * clamp(14px, 1.8vw, 28px));
+    height: auto;
+    margin: clamp(4px, 1vw, 16px) auto -1px;
+  }
+  .foot__mark text {
+    fill: var(--foot-ink);
+    font-family: 'Hanken Grotesk', 'Hanken Grotesk Fallback', sans-serif;
+    font-weight: 800;
+  }
+  /* footer moment (Wordmark.tsx): the letters spring up out of the crop as the terminus scrolls
+     in, the two lines run across the name and cross in the middle, and letters near a fine
+     pointer stretch toward it. Each letter turns about its own foot. */
+  .foot__letter {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .foot__train {
+    pointer-events: none;
+  }
+  .foot__train--models {
+    fill: var(--models);
+  }
+  .foot__train--web {
+    fill: var(--web);
+  }
+  .foot__lines span {
+    transform-origin: 50% 0;
+  }
+  @media (max-width: 900px) {
+    .foot__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .foot__main {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .foot__grid {
+      grid-template-columns: 1fr;
+    }
+  }
 }
 
-/* Theme switch animation delays */
-.animation-delay-300 {
-  animation-delay: 300ms;
+/* ------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------ */
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes station-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9); /* never from far away: 0.9 + opacity reads as landing, not growing */
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    /* choreograph: the lead travels furthest, support less (set per item with --rise) */
+    transform: translateY(var(--rise, 14px));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes fill-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes here-ping {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
 }
 
-.animation-delay-500 {
-  animation-delay: 500ms;
-}
-
-.animation-delay-700 {
-  animation-delay: 700ms;
+/* Theme change: one soft cross-fade instead of a hard brightness jump (apple-design) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease;
 }
