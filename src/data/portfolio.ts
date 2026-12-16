@@ -19,7 +19,11 @@ export interface Project {
   extraMetrics?: Metric[];
   stack: string[];
   links: { code?: string; live?: string };
+  /** A short silent loop recorded on the live site (or in the app), shown in the project's card */
+  preview?: { video: string; poster: string; label?: string };
 }
+
+const preview = (id: string, label?: string) => ({ video: `/previews/${id}.webm`, poster: `/previews/${id}.webp`, label });
 
 export const person = {
   name: 'Muhammad Omer Mustafa',
@@ -73,15 +77,16 @@ export const projects: Project[] = [
     dates: 'Feb – Mar 2026',
     kind: 'Desktop app',
     summary:
-      'An offline PyQt6 app that finds and redacts personal data in PDF and DOCX files.',
+      'A free, open-source PyQt6 app that finds and redacts personal data in PDF and DOCX files, fully offline.',
     details: [
       'Microsoft Presidio and spaCy detect names, SSNs, IBANs and other sensitive entities.',
-      'Format-specific redaction pipelines write a JSON audit log for compliance.',
+      'You review each file as a page: untick what should stay, select anything the model missed, then save a clean copy with a JSON audit log.',
     ],
     metric: { value: '85%', label: 'entity-level recall' },
     extraMetrics: [{ value: '0.5', label: 'pages per second' }],
     stack: ['Python', 'PyQt6', 'spaCy', 'Microsoft Presidio'],
     links: { code: 'https://github.com/m-umer-mustafa/redactor' },
+    preview: preview('redactor', 'The Redactor · Windows app'),
   },
   {
     id: 'commerce-llm',
@@ -154,6 +159,7 @@ export const projects: Project[] = [
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Transformers.js', 'Web Speech API', 'Claude API'],
     links: { code: 'https://github.com/m-umer-mustafa/mockmate', live: 'https://mockmate-uavp.onrender.com' },
+    preview: preview('mockmate'),
   },
   {
     id: 'margin',
@@ -170,6 +176,7 @@ export const projects: Project[] = [
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Transformers.js', 'RAG'],
     links: { code: 'https://github.com/m-umer-mustafa/margin', live: 'https://margin-vs4t.onrender.com' },
+    preview: preview('margin'),
   },
   {
     id: 'triageboard',
@@ -186,6 +193,7 @@ export const projects: Project[] = [
     ],
     stack: ['MongoDB', 'Express', 'React 19', 'Node.js', 'Socket.IO', 'Transformers.js', 'dnd-kit'],
     links: { code: 'https://github.com/m-umer-mustafa/triageboard', live: 'https://triageboard.onrender.com' },
+    preview: preview('triageboard'),
   },
   {
     id: 'spendlens',
@@ -202,6 +210,7 @@ export const projects: Project[] = [
     ],
     stack: ['MongoDB', 'Express', 'React 19', 'Node.js', 'tesseract.js', 'Zod'],
     links: { code: 'https://github.com/m-umer-mustafa/spendlens', live: 'https://spendlens-j4jz.onrender.com' },
+    preview: preview('spendlens'),
   },
   {
     id: 'nearword',
@@ -218,27 +227,29 @@ export const projects: Project[] = [
     ],
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO', 'Transformers.js'],
     links: { code: 'https://github.com/m-umer-mustafa/nearword', live: 'https://nearword-ijua.onrender.com' },
+    preview: preview('nearword'),
   },
   {
     id: 'reconnect',
     line: 'web',
     name: 'ReConnect',
     short: 'ReConnect',
-    dates: 'Jan – Feb 2026',
+    dates: 'Jan 2026, rebuilt Dec 2026',
     kind: 'Full-stack app',
     summary:
-      'A lost-and-found platform where people post items and claim them through a reviewed workflow.',
+      'A campus lost-and-found laid out as a wall of lockers: post what you found or lost, and claim it through a check by the poster.',
     details: [
-      'Secure sign-in, real-time sync and a claim workflow with asynchronous state changes, on Supabase.',
-      'Mobile-first React front end on one token-driven theme.',
+      'Supabase auth, row-level security and realtime notifications; contact details unlock only for the approved claimer.',
+      'Claims, approvals and hand-overs each notify the people involved; photos are compressed in the browser before upload.',
     ],
     metric: { value: 'Live', label: 'on Vercel' },
     extraMetrics: [{ value: '4', label: 'related tables' }],
-    stack: ['React 18', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    stack: ['React 18', 'TypeScript', 'Supabase', 'TanStack Query', 'Radix UI'],
     links: {
       code: 'https://github.com/m-umer-mustafa/ReConnect-lost-and-found',
       live: 'https://re-connect-lost-and-found.vercel.app',
     },
+    preview: preview('reconnect'),
   },
   {
     id: 'den',
@@ -250,7 +261,7 @@ export const projects: Project[] = [
     summary:
       'Built and deployed full-stack web apps with React 18, TypeScript and Tailwind CSS on Vercel.',
     details: [
-      'Started the first versions of ReConnect and Pakistan Pulse here, later grown into personal projects.',
+      'Started the first versions of ReConnect and Pakistan Pulse (now Roznamcha) here, later grown into personal projects.',
       'Also shipped an e-commerce storefront, a to-do app, an advanced calculator and a portfolio site.',
     ],
     metric: { value: '6+', label: 'apps shipped' },
@@ -258,24 +269,25 @@ export const projects: Project[] = [
     links: {},
   },
   {
-    id: 'pulse',
+    id: 'roznamcha',
     line: 'web',
-    name: 'Pakistan Pulse News',
-    short: 'Pakistan Pulse',
-    dates: 'Jun – Jul 2025',
-    kind: 'Front-end app',
+    name: 'Roznamcha',
+    short: 'Roznamcha',
+    dates: 'Jun 2025, rebuilt Dec 2026',
+    kind: 'News reader',
     summary:
-      'A news aggregator with infinite scroll, category filters and graceful fallbacks when news APIs fail.',
+      "Pakistan's papers pinned to a news-stall line: Dawn, Express Tribune, Business Recorder and BBC World, read in Pakistan time.",
     details: [
-      'TanStack Query handles server state and caching.',
-      'Error boundaries and fallback content keep the page useful during API outages.',
+      'A Vercel function fetches and merges four RSS feeds with retries, so one paper going down never blanks the page.',
+      'The wire sorts every story into Urdu-labelled desks with search; a pull cord switches between day and night.',
     ],
     metric: { value: 'Live', label: 'on Vercel' },
-    stack: ['React 18', 'TypeScript', 'TanStack Query'],
+    stack: ['React 18', 'TypeScript', 'TanStack Query', 'Vercel Functions', 'RSS'],
     links: {
-      code: 'https://github.com/m-umer-mustafa/pulse-report',
-      live: 'https://pulse-report-five.vercel.app',
+      code: 'https://github.com/m-umer-mustafa/roznamcha',
+      live: 'https://roznamcha-news.vercel.app',
     },
+    preview: preview('roznamcha'),
   },
 ];
 

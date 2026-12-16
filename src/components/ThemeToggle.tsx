@@ -2,19 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 
-const Sun = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="4.2" />
-    <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
-  </svg>
-);
-
-const Moon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" />
-  </svg>
-);
-
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -58,24 +45,32 @@ const ThemeToggle = () => {
     }
   };
 
+  // The switch is a stretch of the map: a day station and a night station on one
+  // short line, with the "you are here" ring riding between them.
   return (
     <button
       type="button"
-      className="icon-btn"
+      className="metro-toggle"
+      data-night={String(isDark)}
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      title={isDark ? 'Light theme' : 'Dark theme'}
+      title={isDark ? 'Ride to the day station' : 'Ride to the night station'}
     >
-      <span className="swap">
-        <span data-on={String(!isDark)}>
-          <Moon />
-        </span>
-        <span data-on={String(isDark)}>
-          <Sun />
-        </span>
-      </span>
+      <svg viewBox="0 0 72 32" width="72" height="32" aria-hidden="true">
+        <line x1="14" y1="16" x2="58" y2="16" className="mt-track" />
+        <line x1="14" y1="16" x2="58" y2="16" className="mt-ridden" />
+        <g className="mt-stop">
+          <circle cx="14" cy="16" r="7.5" />
+          <circle cx="14" cy="16" r="2.3" className="mt-glyph" />
+          <path d="M14 10.6v1.4M14 20v1.4M8.6 16H10M18 16h1.4M10.2 12.2l1 1M16.8 18.8l1 1M10.2 19.8l1-1M16.8 13.2l1-1" className="mt-rays" />
+        </g>
+        <g className="mt-stop">
+          <circle cx="58" cy="16" r="7.5" />
+          <path d="M61.2 18.1a4.3 4.3 0 0 1-5.3-5.3 4.3 4.3 0 1 0 5.3 5.3Z" className="mt-glyph" />
+        </g>
+        <circle cx="14" cy="16" r="11" className="mt-here" />
+      </svg>
     </button>
   );
 };
-
 export default ThemeToggle;

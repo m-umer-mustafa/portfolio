@@ -44,7 +44,7 @@ Viewed on desktop from job applications and LinkedIn, and on phones from WhatsAp
 - Profile photo: `public/omer.jpg` (cropped from the user's IMG_2202~2.jpg). Resume: `public/resume/resume.pdf`.
 - Experience: Full Stack Developer Intern, DEN Internships (remote), Jul–Sep 2025: 6+ full-stack apps (React 18, TypeScript, Tailwind, Supabase, Vercel).
 - Education: BS Computer Science, FAST NUCES Islamabad (2022–2026, graduated); pre-engineering, Punjab Group of Colleges, Gujranwala (2019–2021).
-- Projects with live links: ReConnect (re-connect-lost-and-found.vercel.app), Pakistan Pulse News (pulse-report-five.vercel.app). Repos: Redactor, ReConnect, ecommerce_chatbot, pulse-report.
+- Projects with live links: ReConnect (re-connect-lost-and-found.vercel.app), Roznamcha, formerly Pakistan Pulse (roznamcha-news.vercel.app). Repos: redactor (MIT, open source), ReConnect, ecommerce_chatbot, roznamcha.
 - Projects with metrics but no public link: PredictPD+ (FYP), Multimodal RAG, Low-resource Urdu LLM research.
 - No testimonials, client logos, or screenshots of the projects exist. Do not fabricate any.
 

@@ -160,6 +160,7 @@
   button,
   .btn,
   .icon-btn,
+  .metro-toggle,
   .copy-btn,
   .nav__link,
   .map__station {
@@ -480,6 +481,84 @@
   .icon-btn svg {
     width: 20px;
     height: 20px;
+  }
+  /* the theme switch is a stretch of the map: day station, night station, and the
+     "you are here" ring that rides the line between them */
+  .metro-toggle {
+    width: 76px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--ink);
+    transition: transform var(--t-press) var(--ease-out);
+  }
+  .metro-toggle:active {
+    transform: scale(0.96);
+  }
+  .metro-toggle svg {
+    overflow: visible;
+  }
+  .mt-track {
+    stroke: color-mix(in srgb, var(--ink-3) 45%, var(--paper));
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  /* the stretch already travelled is drawn in the line's colour */
+  .mt-ridden {
+    stroke: var(--web);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 44 44;
+    stroke-dashoffset: 44;
+    transition: stroke-dashoffset 420ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .mt-stop circle:first-child {
+    fill: var(--station);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .mt-glyph {
+    fill: var(--ink-3);
+    transition: fill 200ms ease;
+  }
+  .mt-rays {
+    stroke: var(--ink-3);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    transition: stroke 200ms ease;
+  }
+  .mt-here {
+    fill: none;
+    stroke: var(--web);
+    stroke-width: 2.5;
+    transform-box: view-box;
+    /* on-screen movement between two stations: ease-in-out, interruptible because it is a transition */
+    transition: transform 420ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .metro-toggle[data-night='true'] .mt-here {
+    transform: translateX(44px);
+  }
+  .metro-toggle[data-night='true'] .mt-ridden {
+    stroke-dashoffset: 0;
+  }
+  .metro-toggle[data-night='false'] .mt-stop:first-of-type .mt-glyph,
+  .metro-toggle[data-night='true'] .mt-stop:last-of-type .mt-glyph {
+    fill: var(--ink);
+  }
+  .metro-toggle[data-night='false'] .mt-rays {
+    stroke: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .metro-toggle:hover .mt-here {
+      stroke-width: 3.5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-here,
+    .mt-ridden {
+      transition-duration: 1ms;
+    }
   }
   /* theme icons cross-fade with a touch of blur (emil: blur masks the swap) */
   .swap {
@@ -1069,6 +1148,144 @@
     font-weight: 700;
   }
 
+  /* live-site preview: a silent loop recorded on the project's own site, framed as a
+     browser window on the same paper; the frame opens the site, the button pauses it */
+  .preview {
+    margin-top: 26px;
+    max-width: 40rem;
+  }
+  .preview__stage {
+    position: relative;
+  }
+  .preview__frame {
+    display: block;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+    color: var(--ink-3);
+    text-decoration: none;
+    transition:
+      border-color var(--t-hover-out) ease,
+      transform var(--t-press) var(--ease-out);
+  }
+  .preview__frame:active {
+    transform: scale(0.99);
+  }
+  /* a desktop app's window is not a link: no press, no hover */
+  .preview__frame--app:active {
+    transform: none;
+  }
+  .preview__frame:focus-visible {
+    outline: 2px solid var(--c-ink);
+    outline-offset: 3px;
+  }
+  .preview__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 34px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+  .preview__dots {
+    display: flex;
+    gap: 6px;
+    flex: none;
+  }
+  .preview__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+  .preview__dots i:first-child {
+    background: var(--c);
+  }
+  .preview__host {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .preview__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+  .preview__open svg {
+    width: 13px;
+    height: 13px;
+    transition: transform var(--t-hover-out) var(--ease-out);
+  }
+  .preview__media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a.preview__frame:hover {
+      border-color: var(--c);
+      transition-duration: var(--t-hover-in);
+    }
+    .preview__frame:hover .preview__open svg {
+      transform: translate(2px, -2px);
+      transition-duration: var(--t-hover-in);
+    }
+  }
+  .preview__toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform var(--t-press) var(--ease-out);
+  }
+  /* a 44px target around the 36px button */
+  .preview__toggle::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+  .preview__toggle svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+  .preview__toggle:active {
+    transform: scale(0.94);
+  }
+  .preview__toggle:focus-visible {
+    outline: 2px solid var(--c-ink);
+    outline-offset: 2px;
+  }
+  .preview__cap {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .preview__toggle {
+      background: var(--paper);
+    }
+  }
+
   @media (max-width: 1023px) {
     .stop {
       grid-template-columns: 64px minmax(0, 1fr) minmax(0, 220px);
@@ -1107,6 +1324,11 @@
     .stop__metric {
       grid-column: 3;
       grid-row: 1 / span 6;
+    }
+    /* the preview takes the full row width under the text and the number */
+    .stop__body > .preview {
+      order: 8;
+      grid-column: 2 / -1;
     }
   }
   @media (max-width: 720px) {

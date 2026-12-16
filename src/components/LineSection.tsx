@@ -1,4 +1,5 @@
 import { lines, projects, type LineId } from '@/data/portfolio';
+import ProjectPreview from '@/components/ProjectPreview';
 
 const ArrowUpRight = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -8,10 +9,10 @@ const ArrowUpRight = () => (
 
 const copy: Record<LineId, { lede: string }> = {
   models: {
-    lede: 'Five stops in machine learning, NLP and LLM work. Each one lists the number it was judged on.',
+    lede: 'Seven stops in machine learning, NLP and LLM work. Two of them are live right now.',
   },
   web: {
-    lede: 'Full-stack apps in React 18, TypeScript and Supabase. Two of them are live right now.',
+    lede: 'Full-stack apps in React, TypeScript, Node.js, MongoDB and Supabase. Five of them are live right now.',
   },
 };
 
@@ -72,6 +73,15 @@ const LineSection = ({ line }: { line: LineId }) => {
                       </a>
                     )}
                   </div>
+                )}
+                {p.preview && (
+                  <ProjectPreview
+                    name={p.name}
+                    href={p.links.live}
+                    label={p.preview.label}
+                    video={p.preview.video}
+                    poster={p.preview.poster}
+                  />
                 )}
               </div>
               {p.metric && (

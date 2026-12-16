@@ -21,7 +21,7 @@ const mapNote: Record<string, string> = {
   'urdu-llm': 'Perplexity 496.69',
   reconnect: 'Live',
   den: '6+ apps',
-  pulse: 'Live',
+  roznamcha: 'Live',
   triageboard: 'AI triage, live',
 };
 
@@ -66,7 +66,7 @@ const desk: Geometry = {
     'commerce-llm': { x: 1060, y: 340, lx: 1060, ly: 284, anchor: 'middle', d: 200 },
     redactor: { x: 1220, y: 340, lx: 1220, ly: 284, anchor: 'middle', d: 110 },
     predictpd: { x: 1380, y: 340, lx: 1412, ly: 284, anchor: 'end', d: 30 },
-    pulse: { x: 290, y: 640, lx: 290, ly: 692, anchor: 'middle', d: 200 },
+    roznamcha: { x: 290, y: 640, lx: 290, ly: 692, anchor: 'middle', d: 200 },
     den: { x: 540, y: 640, lx: 540, ly: 692, anchor: 'middle', d: 320 },
     reconnect: { x: 1380, y: 700, lx: 1412, ly: 752, anchor: 'end', d: 90 },
     triageboard: { x: 1180, y: 700, lx: 1180, ly: 752, anchor: 'middle', d: 230 },
@@ -92,7 +92,7 @@ const phone: Geometry = {
     'commerce-llm': { x: 195, y: 200, lx: 179, ly: 196, anchor: 'end', d: 290 },
     redactor: { x: 195, y: 120, lx: 179, ly: 116, anchor: 'end', d: 140 },
     predictpd: { x: 195, y: 40, lx: 179, ly: 36, anchor: 'end', d: 30 },
-    pulse: { x: 330, y: 482, lx: 314, ly: 478, anchor: 'end', d: 150 },
+    roznamcha: { x: 330, y: 482, lx: 314, ly: 478, anchor: 'end', d: 150 },
     den: { x: 240, y: 325, lx: 258, ly: 300, anchor: 'start', d: 430 },
     reconnect: { x: 330, y: 40, lx: 314, ly: 36, anchor: 'end', d: 90 },
     triageboard: { x: 330, y: 120, lx: 314, ly: 116, anchor: 'end', d: 200 },
