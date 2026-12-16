@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# design-tool working files (taste-skill gate runs, impeccable mocks and reviews) stay local;
+# DESIGN.md and PRODUCT.md are the readable record
+.taste-skill/
+.impeccable/
