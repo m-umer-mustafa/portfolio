@@ -140,6 +140,86 @@ export const projects: Project[] = [
     links: {},
   },
   {
+    id: 'mockmate',
+    line: 'models',
+    name: 'MockMate',
+    short: 'MockMate',
+    dates: 'Dec 2026',
+    kind: 'AI interview coach, MERN',
+    summary:
+      'A voice mock interviewer that asks questions aloud, listens, and scores each answer against a rubric for the role.',
+    details: [
+      'Sentence-embedding similarity over sliding windows plus rubric cues measures what an answer covered; delivery checks count filler words, pace and STAR structure.',
+      'Optional Claude feedback uses structured JSON output and falls back cleanly when no key is set.',
+    ],
+    stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Transformers.js', 'Web Speech API', 'Claude API'],
+    links: { code: 'https://github.com/m-umer-mustafa/mockmate' },
+  },
+  {
+    id: 'margin',
+    line: 'models',
+    name: 'Margin',
+    short: 'Margin',
+    dates: 'Dec 2026',
+    kind: 'RAG study notebook, MERN',
+    summary:
+      'Upload your PDFs, ask questions, and get answers that cite the exact page, then study with flashcards.',
+    details: [
+      'Hybrid retrieval fuses BM25 and vector search with reciprocal rank fusion; answers stream over server-sent events.',
+      'Flashcards come from your own material and are scheduled with SM-2 spaced repetition.',
+    ],
+    stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Transformers.js', 'RAG'],
+    links: { code: 'https://github.com/m-umer-mustafa/margin' },
+  },
+  {
+    id: 'triageboard',
+    line: 'web',
+    name: 'TriageBoard',
+    short: 'TriageBoard',
+    dates: 'Dec 2026',
+    kind: 'Real-time MERN app with AI',
+    summary:
+      'A Kanban board that triages issues as you type and updates live for everyone on it.',
+    details: [
+      'Sentence embeddings suggest labels and a priority with its reason, flag likely duplicates and power semantic search in a command palette.',
+      'Socket.IO rooms carry card moves, presence and an activity feed; drag and drop uses fractional ranks so a move is one write.',
+    ],
+    stack: ['MongoDB', 'Express', 'React 19', 'Node.js', 'Socket.IO', 'Transformers.js', 'dnd-kit'],
+    links: { code: 'https://github.com/m-umer-mustafa/triageboard' },
+  },
+  {
+    id: 'spendlens',
+    line: 'web',
+    name: 'Spendlens',
+    short: 'Spendlens',
+    dates: 'Dec 2026',
+    kind: 'MERN app with AI',
+    summary:
+      'An expense tracker that reads receipts and answers questions about your spending in plain English.',
+    details: [
+      'tesseract.js OCR and a parser pull out merchant, date, total and items; a categoriser learns from your corrections.',
+      'Questions compile to Zod-validated MongoDB aggregation pipelines scoped to the signed-in user; auth uses bcrypt and httpOnly JWT cookies.',
+    ],
+    stack: ['MongoDB', 'Express', 'React 19', 'Node.js', 'tesseract.js', 'Zod'],
+    links: { code: 'https://github.com/m-umer-mustafa/spendlens' },
+  },
+  {
+    id: 'nearword',
+    line: 'web',
+    name: 'Nearword',
+    short: 'Nearword',
+    dates: 'Dec 2026',
+    kind: 'Real-time multiplayer game',
+    summary:
+      'A word game where guesses score by meaning, played live with friends or as a daily puzzle.',
+    details: [
+      'Server-side sentence embeddings score how close each guess is to the secret word.',
+      'Socket.IO rooms keep the server in charge of rounds and scores; daily results are stored in MongoDB.',
+    ],
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO', 'Transformers.js'],
+    links: { code: 'https://github.com/m-umer-mustafa/nearword' },
+  },
+  {
     id: 'reconnect',
     line: 'web',
     name: 'ReConnect',
@@ -231,12 +311,12 @@ export const toolkit: { group: string; line: LineId | 'both'; items: string[] }[
   {
     group: 'LLMs and NLP',
     line: 'models',
-    items: ['Hugging Face Transformers', 'PEFT and LoRA fine-tuning', 'RAG pipelines', 'LangChain', 'spaCy', 'Microsoft Presidio'],
+    items: ['Hugging Face Transformers', 'Transformers.js', 'PEFT and LoRA fine-tuning', 'RAG pipelines', 'LangChain', 'Claude API', 'spaCy', 'Microsoft Presidio'],
   },
   {
     group: 'Web and backend',
     line: 'web',
-    items: ['React 18', 'TypeScript', 'Tailwind CSS', 'Vite', 'Node.js', 'Express.js', 'TanStack Query', 'REST APIs'],
+    items: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Node.js', 'Express.js', 'Socket.IO', 'TanStack Query', 'REST APIs', 'JWT auth'],
   },
   {
     group: 'Data',
@@ -251,7 +331,7 @@ export const toolkit: { group: string; line: LineId | 'both'; items: string[] }[
   {
     group: 'Compute and tools',
     line: 'both',
-    items: ['CUDA', 'TensorRT', 'Docker', 'Git', 'PyQt6', 'Vercel'],
+    items: ['CUDA', 'TensorRT', 'Docker', 'Git', 'GitHub Actions', 'PyQt6', 'Vercel'],
   },
 ];
 
