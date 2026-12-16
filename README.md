@@ -2,7 +2,7 @@
 
 ## Project info
 
-**URL**: https://github.com/m-umer-mustafa/omer-portfolio
+**URL**: https://github.com/m-umer-mustafa/portfolio
 
 
 ```sh
