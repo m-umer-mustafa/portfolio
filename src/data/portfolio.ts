@@ -153,7 +153,7 @@ export const projects: Project[] = [
       'Optional Claude feedback uses structured JSON output and falls back cleanly when no key is set.',
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Transformers.js', 'Web Speech API', 'Claude API'],
-    links: { code: 'https://github.com/m-umer-mustafa/mockmate' },
+    links: { code: 'https://github.com/m-umer-mustafa/mockmate', live: 'https://mockmate-uavp.onrender.com' },
   },
   {
     id: 'margin',
@@ -169,7 +169,7 @@ export const projects: Project[] = [
       'Flashcards come from your own material and are scheduled with SM-2 spaced repetition.',
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Transformers.js', 'RAG'],
-    links: { code: 'https://github.com/m-umer-mustafa/margin' },
+    links: { code: 'https://github.com/m-umer-mustafa/margin', live: 'https://margin-vs4t.onrender.com' },
   },
   {
     id: 'triageboard',
@@ -185,7 +185,7 @@ export const projects: Project[] = [
       'Socket.IO rooms carry card moves, presence and an activity feed; drag and drop uses fractional ranks so a move is one write.',
     ],
     stack: ['MongoDB', 'Express', 'React 19', 'Node.js', 'Socket.IO', 'Transformers.js', 'dnd-kit'],
-    links: { code: 'https://github.com/m-umer-mustafa/triageboard' },
+    links: { code: 'https://github.com/m-umer-mustafa/triageboard', live: 'https://triageboard.onrender.com' },
   },
   {
     id: 'spendlens',
@@ -201,7 +201,7 @@ export const projects: Project[] = [
       'Questions compile to Zod-validated MongoDB aggregation pipelines scoped to the signed-in user; auth uses bcrypt and httpOnly JWT cookies.',
     ],
     stack: ['MongoDB', 'Express', 'React 19', 'Node.js', 'tesseract.js', 'Zod'],
-    links: { code: 'https://github.com/m-umer-mustafa/spendlens' },
+    links: { code: 'https://github.com/m-umer-mustafa/spendlens', live: 'https://spendlens-j4jz.onrender.com' },
   },
   {
     id: 'nearword',
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       'Socket.IO rooms keep the server in charge of rounds and scores; daily results are stored in MongoDB.',
     ],
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO', 'Transformers.js'],
-    links: { code: 'https://github.com/m-umer-mustafa/nearword' },
+    links: { code: 'https://github.com/m-umer-mustafa/nearword', live: 'https://nearword-ijua.onrender.com' },
   },
   {
     id: 'reconnect',
