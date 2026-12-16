@@ -3,18 +3,18 @@ name: Muhammad Omer Mustafa, portfolio
 description: Two lines, one engineer. A schematic transit map where the Models line and the Web line cross at a single interchange.
 colors:
   map-paper: "#f4f4f1"
-  map-ink: "#2a2925"
-  ink-secondary: "#504f4a"
-  ink-tertiary: "#6b6a64"
+  map-ink: "#3b3a36"
+  ink-secondary: "#5a5954"
+  ink-tertiary: "#6b6a65"
   rule-grey: "#d8d7cf"
-  models-green: "#0a7c55"
-  web-raspberry: "#d1495b"
-  models-green-ink: "#08664a"
-  web-raspberry-ink: "#b3384b"
+  models-green: "#3a8a68"
+  web-raspberry: "#c95d66"
+  models-green-ink: "#2c6f53"
+  web-raspberry-ink: "#a8464f"
   station-white: "#ffffff"
   terminus-paper: "#e9e8e1"
   terminus-ink: "#f4f4f1"
-  terminus-ink-secondary: "#5a5953"
+  terminus-ink-secondary: "#5d5c56"
   terminus-rule: "#d3d2c9"
   night-paper: "#121417"
   night-ink: "#edede8"
@@ -185,18 +185,18 @@ It rejects the category default of a dark navy "Hi, my name is" hero over a grid
 Paper, ink and two line colours; everything else is a step of ink or a rule.
 
 ### Primary
-- **Models Green** (#0a7c55; night #2fb582): the Models line. Map strokes, the line rail beside Models stops, roundels, legend swatch, nav dot, and the text-selection highlight.
-- **Web Raspberry** (#d1495b; night #f0677b): the Web line. Same roles on the Web side, plus text selection inside the terminus panel.
-- **Models Green Ink** (#08664a; night #4cc795) and **Web Raspberry Ink** (#b3384b; night #f58595): the line colours when they carry text (stop metrics, "Live" notes, station-panel line labels). Darker in light, brighter at night, to hold AA contrast.
+- **Models Green** (#3a8a68; night #2fb582): the Models line. Map strokes, the line rail beside Models stops, roundels, legend swatch, nav dot, and the text-selection highlight.
+- **Web Raspberry** (#c95d66; night #f0677b): the Web line. Same roles on the Web side, plus text selection inside the terminus panel.
+- **Models Green Ink** (#2c6f53; night #4cc795) and **Web Raspberry Ink** (#a8464f; night #f58595): the line colours when they carry text (stop metrics, "Live" notes, station-panel line labels). Darker in light, brighter at night, to hold AA contrast.
 
 ### Neutral
 - **Map Paper** (#f4f4f1; night #121417): page ground, header, mobile menu, station panel fill.
-- **Map Ink** (#2a2925, a warm charcoal like printed map ink; night #edede8): headings, rings, solid button fill, borders that carry structure, the route fill.
-- **Ink Secondary** (#504f4a; night #b7b8b2): ledes, summaries, legend, inactive nav.
-- **Ink Tertiary** (#6b6a64; night #8f918b): dates, stack lists, separators.
+- **Map Ink** (#3b3a36, a soft graphite like printed map ink; night #edede8): headings, rings, solid button fill, borders that carry structure, the route fill.
+- **Ink Secondary** (#5a5954; night #b7b8b2): ledes, summaries, legend, inactive nav.
+- **Ink Tertiary** (#6b6a65; night #8f918b): dates, stack lists, separators.
 - **Rule Grey** (#d8d7cf; night #2c3036): 1px row dividers, the unfilled route track.
 - **Station White** (#ffffff): station fill on the light map. At night the station takes the ground colour (#121417), so stations read as holes in the line.
-- **Terminus Paper** (#e9e8e1; night #1c1f24) with **Terminus Ink** (#2a2925; night #f4f4f1), **Terminus Ink Secondary** (#5a5953; night #a9aba6) and **Terminus Rule** (#d3d2c9; night #343840): the footer panel, a deeper sheet of the map paper by day and a lifted dark panel by night.
+- **Terminus Paper** (#e9e8e1; night #1c1f24) with **Terminus Ink** (#3b3a36; night #f4f4f1), **Terminus Ink Secondary** (#5d5c56; night #a9aba6) and **Terminus Rule** (#d3d2c9; night #343840): the footer panel, a deeper sheet of the map paper by day and a lifted dark panel by night.
 
 ### Named Rules
 **The Two Lines Rule.** Green and raspberry belong to the two lines and to what sits on them. They are never a generic accent, a button fill, or a background wash, and every use is paired with the line's name in words.
@@ -299,7 +299,7 @@ Names for each motion (animation-vocabulary), so briefs and reviews use one word
 
 ### Do:
 - **Do** name the line in words wherever its colour appears (legend, section title, station panel).
-- **Do** set text in line colour only with models-green-ink (#08664a) or web-raspberry-ink (#b3384b), and their night variants.
+- **Do** set text in line colour only with models-green-ink (#2c6f53) or web-raspberry-ink (#a8464f), and their night variants.
 - **Do** bend every line at 45 degrees with round caps and joins.
 - **Do** put a number, a link or a repo beside every project claim, with tabular figures.
 - **Do** keep the terminus an inset panel one step off the ground: by day a deeper sheet of the same paper (#e9e8e1, ink text), by night a lifted dark panel (#1c1f24). **Don't** use near-black (#121212) anywhere in the day theme; it reads as a hole in the paper.
