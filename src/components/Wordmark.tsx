@@ -218,9 +218,9 @@ const Wordmark = () => {
         if (Math.abs(target - hov[i]) > 0.002) settling = true;
         const h = hov[i];
 
-        const y = (1 - rise) * 118 - bump * 16;
+        const y = (1 - rise) * 118 - bump * 12;
         const rot = (1 - rise) * 12;
-        const sy = 1 + h * 0.22 + bump * 0.06;
+        const sy = 1 + h * 0.16 + bump * 0.05;
         const tf =
           Math.abs(y) < 0.05 && Math.abs(rot) < 0.05 && Math.abs(sy - 1) < 0.002
             ? ''
